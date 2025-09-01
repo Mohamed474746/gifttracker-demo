@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>GiftTracker – Gift List Organizer (Demo)</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="brand">
+      <span class="logo" aria-hidden="true">🎁</span>
+      <h1>GiftTracker</h1>
+    </div>
+
+    <div class="tools">
+      <input id="search" type="search" placeholder="Search person or gift..." />
+      <button id="clearDataBtn" class="btn subtle" title="Clear demo data">Reset Demo</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Add / Edit Panel -->
+    <section class="panel">
+      <h2 class="panel-title">Add Gift</h2>
+      <form id="giftForm" autocomplete="off">
+        <div class="form-row">
+          <label for="person">Person</label>
+          <input id="person" name="person" type="text" required placeholder="e.g., Sarah Ahmed" />
+        </div>
+
+        <div class="form-row">
+          <label for="gift">Gift Idea <span class="hint">(Item name in Arial Bold 18px)</span></label>
+          <input id="gift" name="gift" type="text" required placeholder="e.g., Indigo scarf" />
+        </div>
+
+        <div class="form-row">
+          <label for="date">Event Date</label>
+          <input id="date" name="date" type="date" />
+        </div>
+
+        <div class="form-row inline">
+          <label class="switch">
+            <input id="reminder" name="reminder" type="checkbox" />
+            <span class="slider"></span>
+          </label>
+          <span class="switch-label">Set Reminder</span>
+        </div>
+
+        <button type="submit" class="btn primary">Add to List</button>
+      </form>
+    </section>
+
+    <!-- People + Gifts -->
+    <section class="grid" id="cards"></section>
+  </main>
+
+  <footer class="app-footer">
+    <small>Demo for Intent 3D — Gift List Organizer • Deadline: 16-09-2025</small>
+  </footer>
+
+  <template id="cardTemplate">
+    <article class="card">
+      <div class="card-head">
+        <h3 class="person-name"></h3>
+        <button class="btn tiny addQuick" title="Add new gift to this person">＋</button>
+      </div>
+      <ul class="gift-list" role="list"></ul>
+    </article>
+  </template>
+
+  <template id="giftItemTemplate">
+    <li class="gift-item">
+      <div class="gift-main">
+        <span class="gift-title" title="Gift item"></span>
+        <div class="meta">
+          <span class="event-date"></span>
+          <button class="reminder-btn" title="Toggle reminder" aria-label="Toggle reminder">
+            <!-- Bell icon -->
+            <svg viewBox="0 0 24 24" class="icon-bell" aria-hidden="true">
+              <path d="M12 2a6 6 0 0 0-6 6v2.1c0 .6-.3 1.5-.7 2L3.6 14c-.6.8-.1 2 1 2h14.8c1.1 0 1.6-1.2 1-2l-1.7-1.9c-.4-.5-.7-1.4-.7-2V8a6 6 0 0 0-6-6zm0 20a3 3 0 0 0 3-3H9a3 3 0 0 0 3 3z"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+      <div class="gift-actions">
+        <button class="btn tiny subtle edit">Edit</button>
+        <button class="btn tiny danger remove">Delete</button>
+      </div>
+    </li>
+  </template>
+
+  <script src="app.js"></script>
+</body>
+</html>
